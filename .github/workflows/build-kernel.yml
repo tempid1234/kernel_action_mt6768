@@ -248,6 +248,8 @@ jobs:
             scripts/config --file arch/${{ env.KERNEL_ARCH }}/configs/${DEVICE}_defconfig -e SDCARD_FS_FADV_NOACTIVE
             scripts/config --file arch/${{ env.KERNEL_ARCH }}/configs/${DEVICE}_defconfig -e MMC_CRYPTO_LEGACY
         fi
+        nl -ba drivers/i2c/busses/i2c-mtk.c | sed -n '1345,1375p'
+        sed -i 's/if ((id == 1) || (id == 6) || (id == 8))/if ((i2c->id == 1) || (i2c->id == 6) || (i2c->id == 8))/' drivers/i2c/busses/i2c-mtk.c
         if [ ${{ env.FIX_WIFI_SPEED }} = true ]; then
             rm -rf drivers/misc/mediatek/connectivity
             cd $GITHUB_WORKSPACE/kernel_workspace/android-kernel/drivers/misc/mediatek
